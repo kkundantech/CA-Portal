@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CA Portal - Book Search</title>
+</head>
+<body>
+
+    <h1>CA Portal Book Search</h1>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search for a book..."
+    >
+
+    <button onclick="searchBook()">Search</button>
+
+    <p id="result"></p>
+
+    <script>
+        const books = [
+            "Financial Accounting",
+            "Business Law",
+            "Taxation",
+            "Cost Accounting",
+            "Auditing"
+        ];
+
+        function searchBook() {
+            const query = document
+                .getElementById("search")
+                .value.toLowerCase();
+
+            const results = books.filter(book =>
+                book.toLowerCase().includes(query)
+            );
+
+            document.getElementById("result").innerText =
+                results.length
+                    ? results.join(", ")
+                    : "No books found";
+        }
+    </script>
+
+</body>
+</html>
